@@ -25,7 +25,7 @@ export const TimelineEvent = memo(({ event, eventIndex, isLast, isMobile }: Time
         <div className="absolute left-0 top-3 w-4 h-4 rounded-full bg-primary"></div>
 
         {/* Content card */}
-        <div className="card bg-base-100/90 backdrop-blur-md shadow-xl">
+        <div className="card border border-line bg-base-100/85 backdrop-blur-md shadow-xl">
           <div className="card-body p-4">
             {event.date && (
               <time className="font-mono italic text-xs text-primary">
@@ -87,7 +87,7 @@ export const TimelineEvent = memo(({ event, eventIndex, isLast, isMobile }: Time
         </svg>
       </div>
       <div className={`${eventIndex % 2 === 0 ? 'timeline-start' : 'timeline-end'} mb-10`}>
-        <div className="card bg-base-100/90 backdrop-blur-md shadow-xl">
+        <div className="card border border-line bg-base-100/85 backdrop-blur-md shadow-xl">
           <div className="card-body">
             {event.date && (
               <time className="font-mono italic text-sm text-primary">

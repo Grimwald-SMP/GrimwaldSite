@@ -1,4 +1,4 @@
-import type {Metadata} from "next";
+import type {Metadata, Viewport} from "next";
 import {Geist, Geist_Mono} from "next/font/google";
 import "./globals.css";
 import Navbar from "@/app/ui/Navbar";
@@ -22,20 +22,28 @@ export const metadata: Metadata = {
     description: "The official website of the Grimwald SMP",
 };
 
+export const viewport: Viewport = {
+    themeColor: "#0F0D0B",
+    colorScheme: "dark",
+};
+
 export default function RootLayout({
                                        children,
                                    }: Readonly<{
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en">
+        <html lang="en" data-theme="halloween">
         <body
-            className={`${geistSans.variable} ${geistMono.variable} antialiased overflow-x-hidden`}
+            className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased overflow-x-hidden min-h-dvh flex flex-col`}
         >
+        <a href="#main" className="skip-link">Skip to content</a>
         <EmbersBackground/>
         <BackgroundProvider>
             <Navbar/>
-            {children}
+            <main id="main" className="flex-1">
+                {children}
+            </main>
             <FABSpeedDial/>
         </BackgroundProvider>
         <Footer/>

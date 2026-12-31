@@ -30,7 +30,7 @@ export default function CountUp({startEpoch}: { startEpoch: number }) {
     const seconds = elapsed % secondsInMinute;
 
     return (
-        <div className="grid grid-flow-col gap-2 md:gap-5 text-center auto-cols-max">
+        <div className="grid grid-flow-col auto-cols-max gap-2 text-center md:gap-3">
             {[
                 {label: "years", value: years, digits: 1},
                 {label: "months", value: months, digits: 2},
@@ -44,9 +44,9 @@ export default function CountUp({startEpoch}: { startEpoch: number }) {
                 return (
                     <div
                         key={label}
-                        className="flex flex-col p-2 bg-neutral rounded-box text-neutral-content"
+                        className="flex min-w-14 flex-col items-center rounded-field border border-line bg-base-100 px-2 py-2.5 md:min-w-18 md:px-3"
                     >
-                          <span className="countdown font-mono text-3xl md:text-5xl">
+                          <span className="countdown font-mono text-2xl font-semibold tabular-nums text-neutral-content md:text-4xl">
                               <span
                                 style={{"--value": value, "--digits": digits} as React.CSSProperties}
                                 aria-live="polite"
@@ -55,7 +55,7 @@ export default function CountUp({startEpoch}: { startEpoch: number }) {
                               {value}
                               </span>
                           </span>
-                          {label}
+                          <span className="mt-1 font-mono text-[0.65rem] uppercase tracking-widest text-base-content/50">{label}</span>
                     </div>
             )})}
         </div>

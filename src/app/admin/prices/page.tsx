@@ -74,7 +74,7 @@ export default function AdminPricesPage() {
   }, [router]);
 
   return (
-    <main className="min-h-screen bg-base-300 px-4 py-8">
+    <div className="min-h-screen bg-base-300 px-4 py-8">
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -133,6 +133,6 @@ export default function AdminPricesPage() {
           </>
         )}
       </div>
-    </main>
+    </div>
   );
 }

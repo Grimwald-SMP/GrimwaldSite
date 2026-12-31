@@ -114,7 +114,7 @@ export default function SuggestPage() {
 
     if (state === "success") {
         return (
-            <main className="min-h-screen bg-base-300 px-4 py-10 flex items-center justify-center">
+            <div className="min-h-screen bg-base-300 px-4 py-10 flex items-center justify-center">
                 <div className="card bg-base-200 max-w-md w-full p-8 text-center space-y-4">
                     <div className="text-5xl">✅</div>
                     <h2 className="text-2xl font-bold text-primary">
@@ -136,12 +136,12 @@ export default function SuggestPage() {
                         </button>
                     </div>
                 </div>
-            </main>
+            </div>
         );
     }
 
     return (
-        <main className="min-h-screen bg-base-300 px-4 py-10">
+        <div className="min-h-screen bg-base-300 px-4 py-10">
             <div className="max-w-xl mx-auto space-y-6">
                 <div>
                     <Link
@@ -393,6 +393,6 @@ export default function SuggestPage() {
                     </button>
                 </form>
             </div>
-        </main>
+        </div>
     );
 }

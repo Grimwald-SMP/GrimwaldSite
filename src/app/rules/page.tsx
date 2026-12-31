@@ -1,18 +1,22 @@
+import PageHeader from "@/app/ui/PageHeader";
+
 export default function page() {
     return (
-        <section className="w-full flex flex-col items-center max-w-3xl mx-auto px-6 py-16 text-base">
-            <h1 className="text-4xl font-bold text-center text-secondary mb-2">
-                Server Rules
-            </h1>
-            <p className="max-w-md text-center text-base-content/80 mb-12">
+        <div className="flex flex-col">
+        <PageHeader
+            eyebrow="Community guidelines"
+            title="Server Rules"
+            description={<p>
                 These rules help maintain a safe and enjoyable environment for
                 all players. By joining this server, you agree to abide by these
                 guidelines.
-            </p>
+            </p>}
+        />
+        <section className="w-full flex flex-col items-center max-w-3xl mx-auto px-6 py-16 text-base">
 
             <div className="space-y-4">
-                <div className="card bg-base-200 shadow-md p-6 border-neutral-200 border-2">
-                    <h2 className="text-lg font-semibold mb-2 text-primary/90">
+                <div className="rule-card">
+                    <h2>
                         1. Age Requirement
                     </h2>
                     <p>
@@ -21,8 +25,8 @@ export default function page() {
                     </p>
                 </div>
 
-                <div className="card bg-base-200 shadow-md p-6 border-neutral-200 border-2">
-                    <h2 className="text-lg font-semibold mb-2 text-primary/90">
+                <div className="rule-card">
+                    <h2>
                         2. Respect & Community Conduct
                     </h2>
                     <ul className="list-disc list-inside space-y-1">
@@ -39,8 +43,8 @@ export default function page() {
                     </ul>
                 </div>
 
-                <div className="card bg-base-200 shadow-md p-6 border-neutral-200 border-2">
-                    <h2 className="text-lg font-semibold mb-2 text-primary/90">
+                <div className="rule-card">
+                    <h2>
                         3. Griefing & Theft
                     </h2>
                     <ul className="list-disc list-inside space-y-1">
@@ -57,8 +61,8 @@ export default function page() {
                     </p>
                 </div>
 
-                <div className="card bg-base-200 shadow-md p-6 border-neutral-200 border-2">
-                    <h2 className="text-lg font-semibold mb-2 text-primary/90">
+                <div className="rule-card">
+                    <h2>
                         4. Building & Placement
                     </h2>
                     <p>
@@ -80,8 +84,8 @@ export default function page() {
                     </ul>
                 </div>
 
-                <div className="card bg-base-200 shadow-md p-6 border-neutral-200 border-2">
-                    <h2 className="text-lg font-semibold mb-2 text-primary/90">
+                <div className="rule-card">
+                    <h2>
                         5. Fair Play & Cheating
                     </h2>
                     <ul className="list-disc list-inside space-y-1">
@@ -101,8 +105,8 @@ export default function page() {
                     </ul>
                 </div>
 
-                <div className="card bg-base-200 shadow-md p-6 border-neutral-200 border-2">
-                    <h2 className="text-lg font-semibold mb-2 text-primary/90">
+                <div className="rule-card">
+                    <h2>
                         6. Player vs Player
                     </h2>
                     <p>
@@ -115,15 +119,15 @@ export default function page() {
                     </p>
                 </div>
 
-                <div className="card bg-base-200 shadow-md p-6 border-neutral-200 border-2">
-                    <h2 className="text-lg font-semibold mb-2 text-primary/90">
+                <div className="rule-card">
+                    <h2>
                         7. Performance
                     </h2>
                     <ul className="list-disc list-inside space-y-1">
                         <li>
                             No lag machines or excessive redstone contraptions
                             without staff approval.{" "}
-                            <span className="text-neutral-content">
+                            <span className="text-base-content/55">
                                 Don&apos;t worry, most farms are fine, but if you
                                 think one might cause issues, chat with a staff
                                 member.
@@ -132,7 +136,7 @@ export default function page() {
                         <li>
                             Farms and redstone builds should have an off switch
                             when possible to reduce lag. <br />
-                            <span className="text-neutral-content ml-3">
+                            <span className="text-base-content/55 ml-3">
                                 (especially super smelters that run on carpets
                                 🙏)
                             </span>
@@ -140,8 +144,8 @@ export default function page() {
                     </ul>
                 </div>
 
-                <div className="card bg-base-200 shadow-md p-6 border-neutral-200 border-2">
-                    <h2 className="text-lg font-semibold mb-2 text-primary/90">
+                <div className="rule-card">
+                    <h2>
                         8. Duping & Automation
                     </h2>
                     <ul className="list-disc list-inside space-y-1">
@@ -154,25 +158,25 @@ export default function page() {
                     </ul>
                 </div>
 
-                <div className="card bg-base-200 shadow-md p-6 border-neutral-200 border-2">
-                    <h2 className="text-lg font-semibold mb-2 text-primary/90">
+                <div className="rule-card">
+                    <h2>
                         9. Invitations & Whitelist
                     </h2>
                     <p>
                         This is a whitelist-only server. However, you may invite
                         friends{" "}
-                        <span className="text-neutral-content">
+                        <span className="text-base-content/55">
                             (if you ask a staff member beforehand they can
                             bypass the application requirement too)
                         </span>
                     </p>
                 </div>
 
-                <div className="card bg-base-200 shadow-md p-6 border-neutral-200 border-2">
-                    <h2 className="text-lg font-semibold mb-2 text-primary/90">
+                <div className="rule-card">
+                    <h2>
                         10. Price-floor
                     </h2>
-                    <p>(NEW RULE)</p>
+                    <span className="badge badge-soft badge-primary badge-sm">New rule</span>
                     <p className="pt-2">
                         You may not sell items for <strong>80% less</strong>{" "}
                         than what is listed on the{" "}
@@ -182,17 +186,17 @@ export default function page() {
                         . If you think any prices are unfair we are wiling to
                         make modifications. This is just to ensure a fair
                         economy and to reduce price-cutting.{" "}
-                        <span className="text-neutral-content">
+                        <span className="text-base-content/55">
                             (we aren&apos;t trying to be controlling overlords)
                         </span>
                     </p>
                 </div>
 
-                <div className="card bg-base-200 shadow-md p-6 border-neutral-200 border-2">
-                    <h2 className="text-lg font-semibold mb-2 text-primary/90">
+                <div className="rule-card">
+                    <h2>
                         11. Farm inactivity
                     </h2>
-                    <p>(NEW RULE)</p>
+                    <span className="badge badge-soft badge-primary badge-sm">New rule</span>
                     <p className="pt-2">
                         If the owner of a farm is inactive for more than 3
                         months, members can use the farm as long as they
@@ -213,15 +217,15 @@ export default function page() {
                     </ul>
                 </div>
 
-                <div className="card bg-base-200 shadow-md p-6 border-neutral-200 border-2">
-                    <h2 className="text-lg font-semibold mb-2 text-primary/90">
+                <div className="rule-card">
+                    <h2>
                         Final Points
                     </h2>
                     <ul className="list-disc list-inside space-y-1">
                         <li>
                             We&apos;re here to have fun - don&apos;t argue over small
                             things.{" "}
-                            <span className="text-neutral-content">
+                            <span className="text-base-content/55">
                                 (like camels)
                             </span>
                         </li>
@@ -237,9 +241,10 @@ export default function page() {
                 </div>
             </div>
 
-            <p className="text-center text-base-content/80 mt-12">
-                <code>Last updated: February 2026</code>
+            <p className="text-center font-mono text-sm text-base-content/50 mt-12">
+                Last updated: February 2026
             </p>
         </section>
+        </div>
     );
 }
