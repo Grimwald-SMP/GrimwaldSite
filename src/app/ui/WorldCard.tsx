@@ -13,10 +13,10 @@ export default function WorldCard({
     downloadUrl,
 }: WorldCardProps) {
     return (
-        <div className="card card-border border-neutral border-3 bg-base-200 shadow-sm flex flex-col">
+        <div className="surface surface-hover overflow-hidden flex flex-col">
             {/* Thumbnail */}
             {imageUrl ? (
-                <figure className="relative w-full aspect-video overflow-hidden rounded-t-xl">
+                <figure className="relative w-full aspect-video overflow-hidden ">
                     <Image
                         src={imageUrl}
                         alt={world.name ?? "World thumbnail"}
@@ -26,7 +26,7 @@ export default function WorldCard({
                     />
                 </figure>
             ) : (
-                <figure className="w-full aspect-video bg-neutral flex items-center justify-center rounded-t-xl">
+                <figure className="w-full aspect-video bg-base-300 flex items-center justify-center ">
                     <span className="text-neutral-content opacity-30 text-md font-mono">
                         no preview
                     </span>

@@ -1,6 +1,7 @@
 import FABTop from "@/app/ui/FABTop";
 import { timelineData } from './ui/TimelineData';
 import dynamic from 'next/dynamic';
+import PageHeader from "@/app/ui/PageHeader";
 
 // Dynamically import SeasonSection with loading state
 const SeasonSection = dynamic(() => import('./ui/SeasonSection'), {
@@ -12,28 +13,24 @@ export default function TimelinePage() {
   const seasons = Object.entries(timelineData);
 
   return (
-    <div className="flex flex-col items-center justify-center">
-      <section className="w-full bg-neutral-200 flex flex-col items-center text-center py-12 md:py-20 px-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-3 md:mb-4 text-neutral-content">
-          Grimwald SMP Timeline
-        </h1>
-        <p className="max-w-lg text-center text-sm md:text-base text-neutral-content/80">
-          Here&apos;s a large look at the history of the Grimwald SMP.
-        </p>
-
-        <nav className="flex flex-wrap justify-center gap-2 md:gap-4 max-w-lg mt-6" aria-label="Season navigation">
-          {seasons.map(([seasonKey]) => (
+    <div className="flex flex-col">
+      <PageHeader
+        title="Grimwald SMP Timeline"
+        image="/timeline/S21Background.png"
+        description={<p>Here&apos;s a large look at the history of the Grimwald SMP.</p>}
+      >
+        <nav className="mt-4 flex max-w-2xl flex-wrap justify-center gap-2" aria-label="Season navigation">
+          {seasons.map(([seasonKey], index) => (
             <a
               key={seasonKey}
               href={`#${seasonKey}`}
-              className="px-4 py-2 bg-base-200 hover:bg-primary hover:text-primary-content rounded-lg
-                     shadow-sm transition-all duration-200 text-sm md:text-base"
+              className="rounded-field border border-line-strong bg-base-200/80 px-3 py-1.5 text-sm tabular-nums text-base-content/75 backdrop-blur transition-colors hover:border-primary/60 hover:bg-primary hover:text-primary-content"
             >
-              {seasonKey.charAt(0).toUpperCase() + seasonKey.substring(1, 6) + " " + seasonKey.substring(6)}
+              S{index + 1}
             </a>
           ))}
         </nav>
-      </section>
+      </PageHeader>
 
       {seasons.map(([seasonKey, seasonData], seasonIndex) => (
         <SeasonSection

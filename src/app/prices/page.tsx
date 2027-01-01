@@ -1,4 +1,5 @@
 import PriceTable from "@/app/ui/PriceTable";
+import PageHeader from "@/app/ui/PageHeader";
 import {
     getItems,
     getCategories,
@@ -24,23 +25,21 @@ export default async function PricesPage() {
     }
 
     return (
-        <main className="min-h-screen bg-base-300 px-4 py-10">
+        <div className="flex flex-col">
+            <PageHeader
+                title="Price Index"
+                description={<>
+                    <p>Community-maintained reference prices for the Grimwald SMP economy.</p>
+                    <p className="text-sm text-base-content/55">
+                        Currently the server is implementing a price floor, where items can&apos;t be sold 80% below
+                        the listed price - this is to prevent prices from going too low.
+                    </p>
+                </>}
+            />
+        <div className="min-h-[50vh] px-4 py-10">
             <div className="max-w-6xl mx-auto space-y-6">
-                <div>
-                    <h1 className="text-4xl font-bold text-primary">
-                        Price Index
-                    </h1>
-                    <p className="mt-2 text-base-content/60 max-w-2xl">
-                        Community-maintained reference prices for the Grimwald
-                        SMP economy.
-                    </p>
-                    <p className="mt-2 text-base-content/60 max-w-2xl">
-                        Currently the server is implementing a price floor, where items can&apos;t be sold 80% below the listed price - this is to prevent prices from going too low.
-                    </p>
-                </div>
-
                 {items.length === 0 ? (
-                    <div className="card bg-base-200 p-8 text-center text-base-content/50">
+                    <div className="surface p-8 text-center text-base-content/50">
                         <p className="text-lg">
                             Price index is currently unavailable.
                         </p>
@@ -52,6 +51,7 @@ export default async function PricesPage() {
                     <PriceTable items={items} categories={categories} />
                 )}
             </div>
-        </main>
+        </div>
+        </div>
     );
 }

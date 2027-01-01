@@ -26,7 +26,7 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-base-300 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-base-300 flex items-center justify-center px-4">
       <div className="card bg-base-200 w-full max-w-sm p-8 space-y-6">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-primary">Admin Login</h1>
@@ -68,6 +68,6 @@ export default function AdminLoginPage() {
           </button>
         </form>
       </div>
-    </main>
+    </div>
   );
 }

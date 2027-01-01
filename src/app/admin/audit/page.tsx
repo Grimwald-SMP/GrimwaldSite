@@ -188,7 +188,7 @@ export default function AuditLogPage() {
   const hasMore = entries.length < total;
 
   return (
-    <main className="min-h-screen bg-base-300 px-4 py-8">
+    <div className="min-h-screen bg-base-300 px-4 py-8">
       <div className="max-w-6xl mx-auto space-y-6">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -318,6 +318,6 @@ export default function AuditLogPage() {
           </>
         )}
       </div>
-    </main>
+    </div>
   );
 }
