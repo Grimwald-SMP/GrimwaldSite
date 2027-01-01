@@ -27,7 +27,6 @@ export default async function PricesPage() {
     return (
         <div className="flex flex-col">
             <PageHeader
-                eyebrow="Economy"
                 title="Price Index"
                 description={<>
                     <p>Community-maintained reference prices for the Grimwald SMP economy.</p>

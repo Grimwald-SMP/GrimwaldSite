@@ -1,36 +1,76 @@
 "use client"
 
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import Image from "next/image";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
-import {Menu, X} from "lucide-react";
+import {ChevronDown, Menu, X} from "lucide-react";
 import ServerIPBlock from "@/app/ui/ServerIPBlock";
 
-const navLinks = [
-    {text: 'Home', href: '/'},
+// Kept short on purpose: the logo goes home, and the less-visited pages sit under "More"
+const mainLinks = [
     {text: 'About', href: '/about'},
     {text: 'Rules', href: '/rules'},
-    {text: 'Price Index', href: '/prices'},
     {text: 'Timeline', href: '/timeline'},
+];
+
+const moreLinks = [
+    {text: 'World Map', href: '/map'},
+    {text: 'Price Index', href: '/prices'},
     {text: 'Worlds', href: '/worlds'},
 ];
 
+const mobileLinks = [{text: 'Home', href: '/'}, ...mainLinks, ...moreLinks];
+
 export default function Navbar() {
     const pathname = usePathname();
-    const [open, setOpen] = useState(false);
+    const [menuOpen, setMenuOpen] = useState(false);
+    const [moreOpen, setMoreOpen] = useState(false);
+    const menuButton = useRef<HTMLButtonElement>(null);
+    const moreButton = useRef<HTMLButtonElement>(null);
+    const moreMenu = useRef<HTMLDivElement>(null);
 
-    // Close the mobile menu whenever the route changes
+    // Close both menus whenever the route changes
     useEffect(() => {
-        setOpen(false);
+        setMenuOpen(false);
+        setMoreOpen(false);
     }, [pathname]);
+
+    // Escape closes an open menu and puts focus back on the button that opened it
+    useEffect(() => {
+        if (!menuOpen && !moreOpen) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key !== 'Escape') return;
+            if (moreOpen) {
+                setMoreOpen(false);
+                moreButton.current?.focus();
+            }
+            if (menuOpen) {
+                setMenuOpen(false);
+                menuButton.current?.focus();
+            }
+        };
+        const onClick = (e: MouseEvent) => {
+            const target = e.target as Node;
+            if (moreOpen && !moreMenu.current?.contains(target) && !moreButton.current?.contains(target)) {
+                setMoreOpen(false);
+            }
+        };
+        document.addEventListener('keydown', onKey);
+        document.addEventListener('mousedown', onClick);
+        return () => {
+            document.removeEventListener('keydown', onKey);
+            document.removeEventListener('mousedown', onClick);
+        };
+    }, [menuOpen, moreOpen]);
 
     const isActive = (href: string) =>
         href === '/' ? pathname === '/' : pathname?.startsWith(href);
+    const moreActive = moreLinks.some((l) => isActive(l.href));
 
     return (
         <header
-            className="sticky top-0 z-40 border-b border-line bg-base-100/80 backdrop-blur-xl supports-[backdrop-filter]:bg-base-100/65">
+            className="sticky top-0 z-40 border-b border-line bg-base-100/90 backdrop-blur-xl supports-[backdrop-filter]:bg-base-100/75">
             <nav aria-label="Main" className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 md:px-6">
                 <Link href="/" className="flex shrink-0 items-center" aria-label="Grimwald SMP home">
                     <Image
@@ -44,7 +84,7 @@ export default function Navbar() {
                 </Link>
 
                 <ul className="hidden items-center gap-1 lg:flex">
-                    {navLinks.map((link) => (
+                    {mainLinks.map((link) => (
                         <li key={link.href}>
                             <Link
                                 href={link.href}
@@ -55,30 +95,65 @@ export default function Navbar() {
                             </Link>
                         </li>
                     ))}
+                    <li className="relative">
+                        <button
+                            ref={moreButton}
+                            type="button"
+                            className="nav-link gap-1"
+                            aria-expanded={moreOpen}
+                            aria-controls="more-menu"
+                            aria-current={moreActive ? 'page' : undefined}
+                            onClick={() => setMoreOpen((v) => !v)}
+                        >
+                            More <ChevronDown size={15} aria-hidden
+                                              className={`transition-transform ${moreOpen ? 'rotate-180' : ''}`}/>
+                        </button>
+                        {moreOpen && (
+                            <div
+                                ref={moreMenu}
+                                id="more-menu"
+                                className="absolute left-0 top-full mt-2 w-48 rounded-box border border-line-strong bg-base-200 p-1.5 shadow-xl shadow-black/50"
+                            >
+                                <ul className="flex flex-col">
+                                    {moreLinks.map((link) => (
+                                        <li key={link.href}>
+                                            <Link
+                                                href={link.href}
+                                                className="nav-link w-full"
+                                                aria-current={isActive(link.href) ? 'page' : undefined}
+                                            >
+                                                {link.text}
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+                    </li>
                 </ul>
 
                 <div className="ml-auto hidden items-center gap-2 lg:flex">
                     <ServerIPBlock/>
-                    <Link href="/map" className="btn btn-ghost btn-sm h-9">World Map</Link>
                     <Link href="/apply" className="btn btn-primary btn-sm h-9 px-4">Apply Now</Link>
                 </div>
 
                 <button
+                    ref={menuButton}
                     type="button"
                     className="btn btn-ghost btn-square ml-auto lg:hidden"
-                    aria-expanded={open}
+                    aria-expanded={menuOpen}
                     aria-controls="mobile-menu"
-                    aria-label={open ? 'Close menu' : 'Open menu'}
-                    onClick={() => setOpen((v) => !v)}
+                    aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                    onClick={() => setMenuOpen((v) => !v)}
                 >
-                    {open ? <X size={22}/> : <Menu size={22}/>}
+                    {menuOpen ? <X size={22}/> : <Menu size={22}/>}
                 </button>
             </nav>
 
-            {open && (
+            {menuOpen && (
                 <div id="mobile-menu" className="border-t border-line bg-base-100/95 backdrop-blur-xl lg:hidden">
                     <ul className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">
-                        {navLinks.map((link) => (
+                        {mobileLinks.map((link) => (
                             <li key={link.href}>
                                 <Link
                                     href={link.href}
@@ -92,10 +167,7 @@ export default function Navbar() {
                     </ul>
                     <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 pb-6">
                         <ServerIPBlock/>
-                        <div className="grid grid-cols-2 gap-2">
-                            <Link href="/map" className="btn btn-soft btn-secondary">World Map</Link>
-                            <Link href="/apply" className="btn btn-primary">Apply Now</Link>
-                        </div>
+                        <Link href="/apply" className="btn btn-primary">Apply Now</Link>
                     </div>
                 </div>
             )}

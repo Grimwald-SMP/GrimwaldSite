@@ -4,7 +4,6 @@ export default function page() {
     return (
         <div className="flex flex-col">
         <PageHeader
-            eyebrow="Community guidelines"
             title="Server Rules"
             description={<p>
                 These rules help maintain a safe and enjoyable environment for
@@ -241,7 +240,7 @@ export default function page() {
                 </div>
             </div>
 
-            <p className="text-center font-mono text-sm text-base-content/50 mt-12">
+            <p className="text-center text-sm text-base-content/65 mt-12">
                 Last updated: February 2026
             </p>
         </section>

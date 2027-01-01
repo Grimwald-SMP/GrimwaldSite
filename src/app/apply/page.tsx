@@ -18,7 +18,6 @@ export default function page() {
     return (
         <div className="flex flex-col">
             <PageHeader
-                eyebrow="Join us"
                 title="Applying to the Grimwald SMP"
                 image="/builds/s21/IslandBuild.png"
                 description={<p>
@@ -30,7 +29,7 @@ export default function page() {
             <section className="mx-auto grid w-full max-w-5xl gap-6 px-6 py-16 md:py-20 lg:grid-cols-2">
                 <div className="surface flex flex-col gap-5 p-6 md:p-8">
                     <div>
-                        <h2 className="text-2xl font-semibold text-neutral-content">Before You Apply</h2>
+                        <h2 className="font-display text-3xl font-bold text-neutral-content">Before You Apply</h2>
                         <p className="mt-1 text-sm text-base-content/60">Be aware of a few things:</p>
                     </div>
                     <ul className="flex flex-col gap-3">
@@ -48,12 +47,12 @@ export default function page() {
                 </div>
 
                 <div className="surface flex flex-col gap-5 border-primary/25 p-6 md:p-8">
-                    <h2 className="text-2xl font-semibold text-neutral-content">How to Apply</h2>
+                    <h2 className="font-display text-3xl font-bold text-neutral-content">How to Apply</h2>
                     <ol className="flex flex-col gap-4">
                         {steps.map((step, index) => (
                             <li key={step} className="flex items-start gap-4 text-base-content/80">
                                 <span
-                                    className="flex size-7 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-primary/10 font-mono text-sm font-semibold text-primary">
+                                    className="flex size-7 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-primary/10 text-sm font-semibold tabular-nums text-primary">
                                     {index + 1}
                                 </span>
                                 <span className="pt-0.5">{step}</span>

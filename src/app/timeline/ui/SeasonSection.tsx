@@ -28,12 +28,9 @@ const SeasonSection = memo(({ seasonKey, seasonData, seasonIndex }: SeasonSectio
 
       {/* Content */}
       <div className="relative z-10 w-full max-w-4xl px-2 md:px-0">
-        <div className="mb-8 flex flex-col items-center gap-3 md:mb-12">
-          <span className="eyebrow">Chapter {seasonIndex + 1}</span>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center text-neutral-content">
-            Season {seasonIndex + 1}
-          </h2>
-        </div>
+        <h2 className="mb-8 md:mb-12 font-display text-5xl md:text-7xl font-extrabold text-center text-neutral-content">
+          Season {seasonIndex + 1}
+        </h2>
 
         {/* Desktop Timeline */}
         <ul className="timeline timeline-snap-icon timeline-vertical hidden md:block">

@@ -5,7 +5,6 @@ export default function page() {
     return (
         <div className="flex flex-col">
             <PageHeader
-                eyebrow="Live map"
                 title="Grimwald World Map"
                 description={<p>
                     Explore the world of Grimwald with our interactive map. Click on the markers to view more

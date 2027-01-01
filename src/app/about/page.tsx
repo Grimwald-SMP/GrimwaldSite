@@ -54,7 +54,6 @@ export default function page() {
     return (
         <div className="flex flex-col">
             <PageHeader
-                eyebrow="About us"
                 title="About the Grimwald SMP"
                 image="/builds/s19/Castle.png"
                 description={<>
@@ -75,8 +74,7 @@ export default function page() {
 
             <section id="staff" className="mx-auto w-full max-w-7xl px-6 py-20">
                 <div className="mx-auto mb-12 flex max-w-xl flex-col items-center gap-4 text-center">
-                    <span className="eyebrow">The team</span>
-                    <h2 className="text-3xl font-bold tracking-tight text-neutral-content md:text-4xl">Friendly Staff</h2>
+                    <h2 className="font-display text-5xl font-extrabold text-neutral-content md:text-6xl">Friendly Staff</h2>
                     <p className="text-base-content/65">
                         Staff members of the Grimwald SMP are helpful members of the community who are willing to help
                         out and provide support however they can.
@@ -91,19 +89,21 @@ export default function page() {
                                 style={{background: `radial-gradient(70% 90% at 50% 100%, ${staffMember.roleColor}33, transparent 70%)`}}
                             >
                                 <Image src={staffMember.image} alt={`${staffMember.name}'s Minecraft skin`} width={120}
-                                       height={200} className="h-auto w-[120px]"/>
+                                       height={200} className="h-auto w-[120px] [image-rendering:pixelated]"/>
                             </div>
                             <div className="flex flex-1 flex-col gap-2 p-5">
                                 <div className="flex flex-wrap items-center gap-2">
                                     <h3 className="text-lg font-semibold text-neutral-content">{staffMember.name}</h3>
                                     <span
-                                        className="rounded-full border px-2 py-0.5 text-xs font-medium"
-                                        style={{color: staffMember.roleColor, borderColor: `${staffMember.roleColor}66`}}
+                                        className="inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-medium text-base-content/85"
+                                        style={{borderColor: `${staffMember.roleColor}99`}}
                                     >
+                                        <span className="size-2 rounded-full" style={{background: staffMember.roleColor}}
+                                              aria-hidden="true"/>
                                         {staffMember.role}
                                     </span>
                                 </div>
-                                <p className="font-mono text-xs text-base-content/50">{staffMember.ign}</p>
+                                <p className="font-mono text-xs text-base-content/65">{staffMember.ign}</p>
                                 <p className="text-sm font-medium text-base-content/80">{staffMember.title}</p>
                                 <p className="text-sm leading-relaxed text-base-content/60">{staffMember.description}</p>
                             </div>

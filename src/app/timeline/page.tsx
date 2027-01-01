@@ -15,7 +15,6 @@ export default function TimelinePage() {
   return (
     <div className="flex flex-col">
       <PageHeader
-        eyebrow="Since 2020"
         title="Grimwald SMP Timeline"
         image="/timeline/S21Background.png"
         description={<p>Here&apos;s a large look at the history of the Grimwald SMP.</p>}
@@ -25,7 +24,7 @@ export default function TimelinePage() {
             <a
               key={seasonKey}
               href={`#${seasonKey}`}
-              className="rounded-field border border-line-strong bg-base-200/80 px-3 py-1.5 font-mono text-sm text-base-content/75 backdrop-blur transition-colors hover:border-primary/60 hover:bg-primary hover:text-primary-content"
+              className="rounded-field border border-line-strong bg-base-200/80 px-3 py-1.5 text-sm tabular-nums text-base-content/75 backdrop-blur transition-colors hover:border-primary/60 hover:bg-primary hover:text-primary-content"
             >
               S{index + 1}
             </a>

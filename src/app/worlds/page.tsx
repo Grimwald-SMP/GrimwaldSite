@@ -15,7 +15,6 @@ export default async function Page() {
     return (
         <div className="flex flex-col">
         <PageHeader
-            eyebrow="Archive"
             title="Grimwald Worlds"
             image="/builds/s19/FlyingIsland.png"
             description={<p>
@@ -26,7 +25,7 @@ export default async function Page() {
         <section className="w-full flex flex-col items-center px-6 py-16">
             {/* World count badge */}
             {worlds.length > 0 && (
-                <p className="text-sm font-mono text-base-content/40 mb-6 tracking-widest uppercase">
+                <p className="text-sm text-base-content/65 mb-6">
                     {worlds.length} world{worlds.length !== 1 ? "s" : ""}{" "}
                     available
                 </p>

@@ -45,6 +45,7 @@
 @theme inline {
     --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
     --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+    --font-display: var(--font-big-shoulders), var(--font-geist-sans), ui-sans-serif, sans-serif;
 }
 
 @theme {
@@ -67,8 +68,11 @@ body {
 }
 
 h1, h2, h3 {
-    letter-spacing: -0.02em;
     text-wrap: balance;
+}
+
+.font-display {
+    letter-spacing: 0.005em;
 }
 
 p {
@@ -89,23 +93,6 @@ p {
 /* ---------- Reusable pieces ---------- */
 
 @layer components {
-    /* Small uppercase label that sits above section titles */
-    .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        border-radius: 9999px;
-        border: 1px solid color-mix(in oklab, var(--color-primary) 30%, transparent);
-        background: color-mix(in oklab, var(--color-primary) 8%, transparent);
-        padding: 0.3rem 0.8rem;
-        font-family: var(--font-geist-mono), ui-monospace, monospace;
-        font-size: 0.72rem;
-        font-weight: 500;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: color-mix(in oklab, var(--color-primary) 85%, white);
-    }
-
     /* Raised card surface with a hairline border */
     .surface {
         background: var(--color-base-200);
@@ -120,24 +107,7 @@ p {
     .surface-hover:hover {
         border-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
         transform: translateY(-2px);
-        box-shadow: 0 18px 40px -24px color-mix(in oklab, var(--color-primary) 55%, transparent);
-    }
-
-    /* Orange-to-amber headline text */
-    .text-ember {
-        background: linear-gradient(100deg, #FF7A00 0%, #FFB45C 60%, #FFD9A8 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-    }
-
-    /* Soft orange glow used behind page headers */
-    .ember-glow {
-        position: absolute;
-        inset: auto 0 0 0;
-        height: 60%;
-        pointer-events: none;
-        background: radial-gradient(60% 80% at 50% 100%, color-mix(in oklab, var(--color-primary) 18%, transparent), transparent 70%);
+        box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.7);
     }
 
     .nav-link {
@@ -166,15 +136,16 @@ p {
     .rule-card {
         background: var(--color-base-200);
         border: 1px solid var(--color-line);
-        border-left: 3px solid color-mix(in oklab, var(--color-primary) 70%, transparent);
         border-radius: var(--radius-box);
         padding: 1.5rem;
         line-height: 1.65;
     }
 
     .rule-card h2 {
-        font-size: 1.125rem;
-        font-weight: 600;
+        font-family: var(--font-display);
+        font-size: 1.6rem;
+        font-weight: 700;
+        line-height: 1.1;
         margin-bottom: 0.5rem;
         color: var(--color-base-content);
     }

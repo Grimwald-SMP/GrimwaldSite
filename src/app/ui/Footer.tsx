@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import ServerIPBlock from "@/app/ui/ServerIPBlock";
 
-const navLinks = {
+type FooterLink = { text: string; href: string; external?: boolean };
+
+const navLinks: Record<string, FooterLink[]> = {
     general: [
         {text: 'Home', href: '/'},
         {text: 'About', href: '/about'},
@@ -12,12 +14,12 @@ const navLinks = {
         {text: 'Map', href: '/map'},
         {text: 'Worlds', href: '/worlds'},
     ],
+    // News, Donate and Gallery had no pages yet, so they're left out until they exist.
+    // Contact goes to the Discord, where staff answer questions.
     community: [
-        {text: 'News', href: '/news'},
-        {text: 'Contact', href: '/contact'},
-        {text: 'Donate', href: '/donate'},
-        {text: 'Gallery', href: '/gallery'},
         {text: 'Timeline', href: '/timeline'},
+        {text: 'Price Index', href: '/prices'},
+        {text: 'Contact us on Discord', href: 'https://discord.gg/fzVqVXHq45', external: true},
     ],
 }
 
@@ -30,7 +32,7 @@ export default function Footer() {
                         <Image src="/Grimwald.png" alt="" height={44} width={44}/>
                         <span className="text-lg font-semibold text-neutral-content">Grimwald SMP</span>
                     </Link>
-                    <p className="max-w-xs text-sm text-base-content/60">
+                    <p className="max-w-xs text-sm text-base-content/70">
                         A whitelist-only Minecraft community focused on quality members over quantity, since 2020.
                     </p>
                     <ServerIPBlock/>
@@ -38,16 +40,23 @@ export default function Footer() {
 
                 {Object.entries(navLinks).map(([section, links]) => (
                     <nav key={section} aria-label={section}>
-                        <h2 className="mb-4 font-mono text-xs font-medium uppercase tracking-widest text-base-content/45">
+                        <h2 className="mb-4 text-sm font-semibold capitalize text-base-content/70">
                             {section}
                         </h2>
                         <ul className="flex flex-col gap-2.5">
                             {links.map(link => (
                                 <li key={link.href}>
-                                    <Link href={link.href}
-                                          className="text-sm text-base-content/75 transition-colors hover:text-primary">
-                                        {link.text}
-                                    </Link>
+                                    {link.external ? (
+                                        <a href={link.href} target="_blank" rel="noopener noreferrer"
+                                           className="text-sm text-base-content/75 transition-colors hover:text-primary">
+                                            {link.text}
+                                        </a>
+                                    ) : (
+                                        <Link href={link.href}
+                                              className="text-sm text-base-content/75 transition-colors hover:text-primary">
+                                            {link.text}
+                                        </Link>
+                                    )}
                                 </li>
                             ))}
                         </ul>
@@ -55,7 +64,7 @@ export default function Footer() {
                 ))}
             </div>
             <div className="border-t border-line">
-                <p className="mx-auto max-w-7xl px-6 py-6 text-sm text-base-content/45">
+                <p className="mx-auto max-w-7xl px-6 py-6 text-sm text-base-content/65">
                     © {new Date().getFullYear()} Grimwald SMP. All rights reserved.
                 </p>
             </div>
